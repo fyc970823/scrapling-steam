@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam 遊戲搜尋</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>神奇 Steam 遊戲搜尋網站</h1>
+    <p class="sub">選擇條件後按搜尋，價格為台灣區新台幣。</p>
+
+    <form id="form">
+      <label class="full">關鍵字（可留空）
+        <input id="q" maxlength="60" placeholder="例如：GTA5">
+      </label>
+
+      <fieldset>
+        <legend>遊戲種類（最多選五種，OR篩選法）</legend>
+        <div id="tags" class="chips"></div>
+      </fieldset>
+
+      <div class="row">
+        <label>最低價格 NT$<input type="number" id="min" min="0" value="0"></label>
+        <label>最高價格 NT$<input type="number" id="max" min="0" placeholder="不限"></label>
+        <label>排序<select id="sort"></select></label>
+      </div>
+
+      <div class="row">
+        <label class="inline"><input type="checkbox" id="specials"> 只看特價</label>
+        <label class="inline"><input type="checkbox" id="free"> 只看免費</label>
+      </div>
+
+      <button id="go" type="submit">搜尋</button>
+    </form>
+
+    <div id="status" class="status" role="status"></div>
+    <div id="results" class="grid"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
